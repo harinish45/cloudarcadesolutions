@@ -5,6 +5,7 @@
 **Production-Grade Google Cloud Arcade & Skills Boost Solution Blueprints**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://cloudarcadesolutions.vercel.app)
 [![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Solutions-4285F4?logo=google-cloud&logoColor=white)](https://cloudskillsboost.google)
 [![Completed Labs](https://img.shields.io/badge/Labs%20Completed-10%20%2F%2010-brightgreen)](#-completed-labs-by-track)
 [![Arcade Points](https://img.shields.io/badge/Arcade%20Guides-Active-orange)](arcade-program/point-system-guide.md)
@@ -12,7 +13,7 @@
 
 > *Curated, reproducible, step-by-step solutions for Google Cloud Arcade skill badges, challenge labs, and monthly games.*
 
-[📋 PRD](PRD.md) · [📝 TODO](TODO.md) · [📊 SUMMARY](SUMMARY.md) · [🎯 Swag Guide](arcade-program/point-system-guide.md) · [☁️ Skills Boost](https://cloudskillsboost.google)
+[🚀 Live Playground](https://cloudarcadesolutions.vercel.app) · [📋 PRD](PRD.md) · [📝 TODO](TODO.md) · [📊 SUMMARY](SUMMARY.md) · [🎯 Swag Guide](arcade-program/point-system-guide.md) · [☁️ Skills Boost](https://cloudskillsboost.google)
 
 </div>
 

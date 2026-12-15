@@ -25,7 +25,7 @@ fi
 # 2. Run Shell Script Syntax Verification (bash -n)
 echo ""
 echo "[*] Checking syntax of all shell scripts with 'bash -n'..."
-find "$REPO_ROOT" -type f -name "*.sh" ! -path "*/.git/*" | while read -r script_file; do
+find "$REPO_ROOT" -type f -name "*.sh" ! -path "*/.git/*" ! -path "*/node_modules/*" ! -path "*/dist/*" | while read -r script_file; do
   bash -n "$script_file"
   echo "  [OK] Syntax clean: $(basename "$script_file")"
 done

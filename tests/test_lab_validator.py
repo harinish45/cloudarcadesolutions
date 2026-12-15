@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from validate_labs import (  # noqa: E402
     MarkdownValidator,
+    RepositoryValidator,
     ShellScriptValidator,
     ValidationIssue,
     ValidationSummary,
@@ -101,6 +102,24 @@ class TestLabValidator(unittest.TestCase):
         bad_script.write_text("echo 'No shebang and no safety flags'\n", encoding="utf-8")
         issues_bad = validator.validate_script(bad_script)
         self.assertEqual(len(issues_bad), 2)
+
+    def test_repository_validator_ignores_build_dirs(self) -> None:
+        """Verifies node_modules, dist, and .vercel are excluded from scans."""
+        ignored_dir: Path = self.tmp_path / "web" / "node_modules" / "pkg"
+        ignored_dir.mkdir(parents=True)
+        (ignored_dir / "broken.md").write_text("[Broken](missing.md)\n", encoding="utf-8")
+
+        dist_dir: Path = self.tmp_path / "web" / "dist"
+        dist_dir.mkdir(parents=True)
+        (dist_dir / "bad.sh").write_text("echo hi\n", encoding="utf-8")
+
+        valid_md: Path = self.tmp_path / "README.md"
+        valid_md.write_text("# Valid\n", encoding="utf-8")
+
+        repo_validator = RepositoryValidator(self.tmp_path)
+        summary = repo_validator.run_all_checks()
+        self.assertEqual(summary.scanned_files_count, 1)
+        self.assertTrue(summary.is_successful)
 
 
 if __name__ == "__main__":

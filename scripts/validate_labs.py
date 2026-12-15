@@ -189,6 +189,15 @@ class ShellScriptValidator:
 class RepositoryValidator:
     """Orchestrates comprehensive validation of the repository."""
 
+    IGNORED_DIRS: Set[str] = {
+        ".git",
+        ".pytest_cache",
+        ".vercel",
+        "__pycache__",
+        "dist",
+        "node_modules",
+    }
+
     def __init__(self, root_path: Path) -> None:
         self.root_path: Path = root_path.resolve()
         self.md_validator: MarkdownValidator = MarkdownValidator(self.root_path)
@@ -205,10 +214,9 @@ class RepositoryValidator:
             summary.scanned_labs_count = len(lab_dirs)
             logger.info("Found %d lab solution directories.", len(lab_dirs))
 
-        for current_root, _, filenames in os.walk(self.root_path):
+        for current_root, dirnames, filenames in os.walk(self.root_path):
+            dirnames[:] = [d for d in dirnames if d not in self.IGNORED_DIRS]
             current_path: Path = Path(current_root)
-            if ".git" in current_path.parts:
-                continue
 
             for file_name in filenames:
                 file_path: Path = current_path / file_name
